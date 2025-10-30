@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-     /* --- VIDEO RESPONSIVO --- */
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Video</title>
+
+  <style>
+    /* --- VIDEO RESPONSIVO --- */
     .video-container {
       position: relative;
       width: 100%;
@@ -12,11 +15,21 @@
       overflow: hidden;
       border-radius: 10px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      background: #000;
+    }
+
+    /* Mantiene il rapporto 16:9 senza layout shift */
+    .video-container::before {
+      content: "";
+      display: block;
+      padding-top: 56.25%; /* 16:9 */
     }
 
     .video-container video {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      height: auto;
+      height: 100%;
       display: block;
     }
 
@@ -25,7 +38,6 @@
       h1 {
         font-size: 1.4rem;
       }
-
       p {
         font-size: 0.95rem;
         text-align: left;
@@ -37,18 +49,18 @@
       h1 {
         font-size: 1.2rem;
       }
-
       p {
         font-size: 0.9rem;
       }
     }
-    <div class="video-container">
-    <video controls>
-      <source src="video.mp4" type="video/mp4">
+  </style>
+</head>
+<body>
+  <div class="video-container" aria-label="Video container">
+    <video controls preload="metadata">
+      <source src="Registrazione dello schermo 2025-09-22 120123_.mp4" type="video/mp4" />
       Your browser does not support the video tag.
     </video>
   </div>
-</head>
+</body>
 </html>
-
-
